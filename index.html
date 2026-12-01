@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>クリーニングのホック｜店頭受付スタッフ募集</title>
+<style>
+  :root {
+    --ink: #2f2c29;
+    --sub: #6f6a64;
+    --line: #d9d4cc;
+    --paper: #faf9f6;
+    --accent: #8a7d6b;
+    --mincho: "Hiragino Mincho ProN", "Yu Mincho", "游明朝", "Noto Serif JP", serif;
+    --sans: "Hiragino Sans", "Yu Gothic", "游ゴシック", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 2;
+    letter-spacing: 0.06em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, p { text-wrap: balance; }
+
+  /* FV */
+  .fv {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 11% 16% 1fr;
+    grid-template-rows: 1fr;
+    overflow: hidden;
+  }
+  .fv__bg {
+    position: absolute; inset: 0;
+    background: url("images/01.jpg") center / cover no-repeat;
+    z-index: 0;
+  }
+  .fv__bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(228,240,243,0.25) 0%, rgba(228,240,243,0.15) 100%);
+  }
+  .fv__brand {
+    position: relative; z-index: 1;
+    grid-column: 1; grid-row: 1;
+    writing-mode: vertical-rl;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    color: #222;
+    align-self: start;
+    justify-self: center;
+    padding-top: 5rem;
+  }
+  .fv__catch {
+    position: relative; z-index: 1;
+    grid-column: 2; grid-row: 1;
+    align-self: center;
+    writing-mode: vertical-rl;
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 2.9vw, 2.7rem);
+    line-height: 2.1;
+    letter-spacing: 0.2em;
+    color: #111;
+    white-space: nowrap;
+  }
+  .fv__right {
+    z-index: 1;
+    position: absolute;
+    right: 1.5%;
+    bottom: 6vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .fv__right .cta { margin-top: 0; align-self: flex-end; margin-right: 3rem; }
+  .fv__right .fv__intro { margin-top: 0; margin-bottom: 2.6rem; }
+  .fv__intro {
+    font-size: 0.9rem;
+    line-height: 2.1;
+    color: #222;
+  }
+  .cta {
+    display: inline-block;
+    margin-top: 2.6rem;
+    width: 254px;
+    padding: 1rem 0;
+    background: #000;
+    border: 1px solid #000;
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    transition: background-color .5s ease, color .5s ease, transform .5s ease;
+  }
+  .cta:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-2px);
+  }
+
+  /* Sections */
+  section { padding: 9rem 2rem; }
+  .wrap {
+    max-width: 1080px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center;
+  }
+  .wrap.rev .media { order: 2; }
+  .media img {
+    width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  }
+  .label {
+    font-family: var(--mincho);
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  h2 {
+    font-family: var(--mincho);
+    font-weight: 400;
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    line-height: 1.8;
+    letter-spacing: 0.14em;
+    margin-bottom: 1.8rem;
+  }
+  .body p { color: var(--sub); font-size: 0.95rem; margin-bottom: 1.2rem; }
+
+  .divider { max-width: 1080px; margin: 0 auto; border-top: 1px solid var(--line); }
+
+  /* Reviews */
+  .reviews { display: grid; gap: 2.5rem; }
+  .review { border-left: 1px solid var(--line); padding-left: 1.6rem; }
+  .stars { color: var(--accent); letter-spacing: 0.2em; font-size: 0.85rem; }
+  .review p { font-family: var(--mincho); font-size: 1rem; color: var(--ink); margin-top: .5rem; }
+
+  /* Info */
+  .info { background: #f2f0eb; }
+  .info dl { display: grid; grid-template-columns: 8rem 1fr; row-gap: 1.4rem; font-size: 0.95rem; }
+  .info dt { color: var(--accent); font-family: var(--mincho); }
+  .info dd { color: var(--ink); }
+  .info a { border-bottom: 1px solid var(--line); transition: border-color .4s ease; }
+  .info a:hover { border-color: var(--ink); }
+
+  .map { max-width: 1080px; margin: 0 auto; }
+  .map iframe { width: 100%; height: 420px; border: 0; display: block; }
+  .map-btn { display: flex; justify-content: center; margin: 2.2rem 0 0; }
+  .map-btn .cta { margin-top: 0; }
+
+  .proposal { text-align: left; }
+  .reviews.grid2 { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3rem; }
+  .reviews.grid2 .review { min-width: 0; }
+  .review p { overflow-wrap: anywhere; word-break: break-word; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  section { max-width: 100%; min-width: 0; }
+  .wrap { min-width: 0; }
+  .footer {
+    text-align: center; padding: 3rem 1rem;
+    font-family: var(--mincho); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--sub);
+    border-top: 1px solid var(--line);
+  }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .fv { grid-template-columns: 1fr; grid-template-rows: auto auto auto; min-height: auto; }
+    .fv__bg::after { background: linear-gradient(180deg, rgba(228,240,243,0.6) 0%, rgba(228,240,243,0.45) 100%); }
+    .fv__brand {
+      grid-column: 1; grid-row: 1;
+      writing-mode: horizontal-tb;
+      letter-spacing: 0.15em;
+      padding: 1.5rem 1.5rem 0;
+      justify-self: start;
+    }
+    .fv__catch { grid-column: 1; grid-row: 2; justify-self: start; font-size: 1.7rem; line-height: 2; letter-spacing: 0.18em; padding: 2rem 1.5rem 1rem; }
+    .fv__right { grid-column: 1; grid-row: 3; position: relative; right: auto; bottom: auto; padding: 0 1.5rem 4rem; }
+    .fv__right .cta { align-self: flex-start; }
+    .wrap, .wrap.rev { grid-template-columns: 1fr; gap: 3rem; }
+    .wrap.rev .media { order: 0; }
+    section { padding: 6rem 1.5rem; }
+    .info dl { grid-template-columns: 1fr; row-gap: .4rem; }
+    .reviews.grid2 { grid-template-columns: minmax(0,1fr); }
+    .info dt { margin-top: 1rem; }
+    .map iframe { height: 320px; }
+  }
+
+
+  .info dl.recruit { grid-template-columns: 9rem 1fr; }
+  .recruit-note { margin-top: 1rem; font-size: .85rem; color: var(--sub); }
+  .cta-row { display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
+  .cta-row .cta { margin-top:0; }
+  .cta-light { background:#fff !important; color:#000 !important; }
+  .cta-light:hover { background:#000 !important; color:#fff !important; }
+  @media (max-width: 860px) { .info dl.recruit { grid-template-columns: 1fr; } .cta-row .cta { width: 100%; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FV -->
+<div class="fv">
+  <div class="fv__bg" role="img" aria-label="クリーニングのホックのイメージ"></div>
+
+  <p class="fv__brand">クリーニングのホック　有限会社ホック</p>
+
+  <h1 class="fv__catch">店頭受付スタッフ<br>募集。</h1>
+
+  <div class="fv__right">
+    <p class="fv__intro">
+      未経験の方も安心の研修制度があります。<br>
+      40代のスタッフが活躍しています。<br>
+      旭川市神居で、一緒に働きませんか。
+    </p>
+    <a class="cta" href="#apply">応募方法を見る</a>
+  </div>
+</div>
+
+<!-- 01 仕事内容 -->
+<section>
+  <div class="wrap">
+    <div class="media">
+      <img src="images/02.jpg" alt="店頭受付の業務イメージ" loading="lazy">
+    </div>
+    <div class="body">
+      <p class="label">WORK</p>
+      <h2>仕事内容</h2>
+      <p>クリーニング衣類のお預かり、お渡しをお任せします。<br>タック付けや仕上がりの検品、レジ操作も行います。</p>
+      <p>レジは該当する衣類のボタンを押す方式で、金額入力はありません。<br>難しい操作はありませんので、安心してください。</p>
+      <p>最初の約1カ月間は2人体制で、先輩に付いて仕事に慣れていただきます。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 02 働く環境 -->
+<section>
+  <div class="wrap rev">
+    <div class="media">
+      <img src="images/03.jpg" alt="店内の雰囲気のイメージ" loading="lazy">
+    </div>
+    <div class="body">
+      <p class="label">ENVIRONMENT</p>
+      <h2>働きやすい職場です。</h2>
+      <p>40代のスタッフが活躍しています。</p>
+      <p>お子さんの風邪等による急なお休みにも対応しています。</p>
+      <p>研修制度がしっかりしているので、未経験の方もご安心ください。<br>研修後は1人で受付をしますが、わからないことは聞ける体制になっています。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 03 募集要項 -->
+<section class="info">
+  <div class="wrap" style="grid-template-columns: 1fr;">
+    <div>
+      <p class="label" style="text-align:center;">REQUIREMENTS</p>
+      <h2 style="text-align:center;">募集要項</h2>
+      <dl class="recruit" style="max-width:720px;margin:0 auto;">
+        <dt>勤務先</dt><dd>旭川市神居4条11丁目1</dd>
+        <dt>仕事内容</dt><dd>クリーニング衣類のお預かり、お渡し。<br>タック付けや仕上がりの検品・レジ操作業務。<br>該当する衣類のボタンを押すレジ（金額入力なし）のため、難しい操作はありません。<br>最初の約1カ月間は2人体制で、先輩に付いて仕事に慣れていただきます。</dd>
+        <dt>希望する人</dt><dd>未経験者応募OK、扶養控除の範囲で働けます、主婦（夫）歓迎</dd>
+        <dt>時間</dt><dd>（a）9:00〜14:00<br>（b）14:00〜19:00<br>※上記時間で交替制勤務</dd>
+        <dt>休日</dt><dd>毎週水曜定休、お盆・年末年始</dd>
+        <dt>給与</dt><dd>時給920円スタート</dd>
+        <dt>待遇</dt><dd>服装自由、交通費規定支給<br>労災保険、車通勤可<br>昇給有</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 04 応募方法 -->
+<section id="apply">
+  <div class="wrap" style="grid-template-columns: 1fr;">
+    <div style="text-align:center;">
+      <p class="label">APPLY</p>
+      <h2>応募方法</h2>
+      <p style="color:var(--sub);">お問い合わせだけでもお気軽にご連絡ください。<br>面接時に写真付履歴書をご持参ください。</p>
+      <div class="cta-row">
+        <a class="cta" href="https://www.cleaning-hoc.com/request.html" target="_blank" rel="noopener">Webで応募・問い合わせ</a>
+        <a class="cta cta-light" href="tel:0166624841">電話で問い合わせ　0166-62-4841</a>
+      </div>
+      <p class="recruit-note">担当：岡田</p>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<section style="padding-top:0;">
+  <div class="map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2881.7106278430665!2d142.33103047569494!3d43.75810554564057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0ce8af59bf20d9%3A0xff5786a822c0d721!2z44Kv44Oq44O844OL44Oz44Kw44Gu44Ob44OD44Kv!5e0!3m2!1sja!2sjp!4v1796100402189!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="クリーニングのホックの地図"></iframe>
+    <div class="map-btn">
+      <a class="cta" href="https://www.google.com/maps/search/?api=1&query=%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%8B%E3%83%B3%E3%82%B0%E3%81%AE%E3%83%9B%E3%83%83%E3%82%AF%20%E5%8C%97%E6%B5%B7%E9%81%93%E6%97%AD%E5%B7%9D%E5%B8%82%E7%A5%9E%E5%B1%85%EF%BC%94%E6%9D%A1%EF%BC%91%EF%BC%91%E4%B8%81%E7%9B%AE%EF%BC%91" target="_blank" rel="noopener">地図を開く</a>
+    </div>
+  </div>
+</section>
+
+<div class="footer">© クリーニングのホック</div>
+
+</body>
+</html>
